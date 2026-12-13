@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NDvisible Compounds Storefronts</title>
+<meta name="description" content="Independent NDvisible Compounds service storefronts with verified Stripe checkout links.">
+<style>
+:root{color-scheme:dark;--bg:#07090d;--card:#10151f;--line:#293247;--ink:#f7f9ff;--muted:#aab6ce;--accent:#8cffc1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#15203a 0,transparent 34%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:42px 20px 70px}h1{font-size:clamp(2rem,7vw,4.8rem);line-height:.96;margin:.2em 0}.lede{max-width:720px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px;margin-top:30px}.card{display:flex;flex-direction:column;gap:11px;padding:20px;background:linear-gradient(145deg,#131a27,#0c1018);border:1px solid var(--line);border-radius:20px}
+.badge{width:max-content;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--accent);font-size:.78rem}.price{font-size:1.5rem;font-weight:800}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}
+a{color:inherit}.button{padding:10px 14px;border-radius:11px;text-decoration:none;background:var(--accent);color:#05110b;font-weight:800}.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.notice{margin-top:25px;padding:15px;border-left:4px solid #ffc86b;background:#20180c;color:#ffe4b3}footer{margin-top:35px;color:var(--muted);font-size:.9rem}
+</style></head>
+<body><main>
+<p class="badge">NDvisible Compounds</p><h1>Independent storefronts.<br>One verified directory.</h1>
+<p class="lede">Choose the exact service you need. Each paid button uses an active Stripe Payment Link. Software marked “interest only” is not represented as ready for purchase.</p>
+<div id="grid" class="grid" aria-live="polite"></div>
+<div class="notice"><strong>Simplex correction:</strong> Simplex is the open-source community, not a paid trial or optimization product. Its legacy checkout is excluded while the Stripe catalog is corrected.</div>
+<footer>Prices and availability come from the linked live Stripe catalog snapshot. A checkout link is not proof of a sale. Scope is confirmed before work begins.</footer>
+<script>
+fetch('./catalog.json').then(r=>r.json()).then(({stores})=>{
+ const grid=document.querySelector('#grid');
+ for(const s of stores.filter(x=>x.mode!=='community')){
+  const card=document.createElement('article');card.className='card';
+  const price=s.price?('$'+s.price+(s.interval?' / '+s.interval:'')):'Contact';
+  card.innerHTML='<span class="badge">'+s.sku+'</span><h2>'+s.name+'</h2><p class="price">'+price+'</p><p>'+(s.mode==='checkout'?'Available through Stripe checkout.':'Interest request only; readiness and access are confirmed before billing.')+'</p><div class="actions"><a class="button secondary" href="'+s.site+'">View service</a>'+(s.checkout?'<a class="button" href="'+s.checkout+'">Secure checkout</a>':'')+'</div>';
+  grid.append(card);
+ }
+}).catch(()=>document.querySelector('#grid').textContent='Catalog unavailable. Use the linked product sites directly.');
+</script></main></body></html>
