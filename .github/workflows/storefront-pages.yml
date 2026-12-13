@@ -1,0 +1,45 @@
+name: Storefront Pages and Link Verification
+on:
+  push:
+    branches: [main]
+    paths: ["storefronts/**", ".github/workflows/storefront-pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: storefront-pages
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Validate catalog
+        run: |
+          node -e "const c=require('./storefronts/catalog.json'); if(!Array.isArray(c.stores)||c.stores.length<1) process.exit(1); const paid=c.stores.filter(x=>x.mode==='checkout'); if(paid.some(x=>!/^https:\/\/buy\.stripe\.com\//.test(x.checkout))) process.exit(2); if(c.stores.find(x=>x.sku==='SIMPLEX')?.mode!=='community') process.exit(3);"
+      - name: Check public storefronts
+        run: |
+          node - <<'NODE'
+          const c=require('./storefronts/catalog.json');
+          const {execFileSync}=require('node:child_process');
+          for(const s of c.stores.filter(x=>x.site)){
+            const url=s.site.split('#')[0];
+            execFileSync('curl',['--fail','--silent','--show-error','--location','--max-time','20',url],{stdio:'inherit'});
+          }
+          NODE
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: storefronts}
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
