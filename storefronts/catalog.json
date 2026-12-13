@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-13T13:45:00-05:00",
+  "currency": "USD",
+  "source": "Stripe live catalog acct_1S4ygAB9xovASBnQ",
+  "stores": [
+    {"sku":"QL-01","name":"QuickLaunch Starter Website","price":99,"mode":"checkout","site":"https://ndvisible-quicklaunch-store.vercel.app/#QL-01","checkout":"https://buy.stripe.com/9B6bJ087U2tfeeq1369bO00"},
+    {"sku":"QL-03","name":"QuickLaunch Kit","price":249,"mode":"checkout","site":"https://ndvisible-quicklaunch-store.vercel.app/#QL-03","checkout":"https://buy.stripe.com/7sY3cu3REd7T0nA6nq9bO01"},
+    {"sku":"QL-04","name":"Rectify Release Repair","price":350,"mode":"checkout","site":"https://ndvisible-rectify-store.vercel.app/#QL-04","checkout":"https://buy.stripe.com/cNifZggEq8RDdamcLO9bO02"},
+    {"sku":"QL-02","name":"ProofDesk Audit","price":149,"mode":"checkout","site":"https://ndvisible-proofdesk-store.vercel.app/#QL-02","checkout":"https://buy.stripe.com/3cI3cu5ZM2tf5HU5jm9bO03"},
+    {"sku":"PACE-01","name":"PACE Journey Mapping","price":149,"mode":"checkout","site":"https://ndvisible-pace-store.vercel.app/#PACE-01","checkout":"https://buy.stripe.com/8x26oG1Jw0l7eeq7ru9bO05"},
+    {"sku":"L0-01","name":"Level0 Website Design","price":99,"mode":"checkout","site":"https://ndvisible-level0-design-store.vercel.app/#L0-01","checkout":"https://buy.stripe.com/3cIaEWcoa4Bnc6i7ru9bO06"},
+    {"sku":"LOBO-PRO","name":"LoBO Business Pro","price":49,"interval":"month","mode":"interest-only","site":"https://ndvisible-lobo-store.vercel.app/#LOBO-PRO"},
+    {"sku":"PD-PRO","name":"Property Desk Pro","price":29,"interval":"month","mode":"interest-only","site":"https://ndvisible-property-desk-store.vercel.app/#PD-PRO"},
+    {"sku":"SIMPLEX","name":"Simplex Open Source Community","mode":"community","note":"No paid checkout. The legacy SX-01 Stripe product is intentionally excluded pending correction."}
+  ]
+}
